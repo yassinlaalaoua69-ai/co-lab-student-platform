@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO-LAB | Tableau de bord</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { display: flex; height: 100vh; background-color: #f4f7f6; }
+        
+        /* Barre latérale (Sidebar) */
+        .sidebar { width: 250px; background-color: #ffffff; border-right: 1px solid #ddd; padding: 20px; display: flex; flex-direction: column; }
+        .logo { font-size: 24px; font-weight: bold; color: #333; margin-bottom: 30px; text-align: center; }
+        .sidebar a { text-decoration: none; color: #555; padding: 12px; border-radius: 5px; margin-bottom: 10px; display: block; font-weight: 500; }
+        .sidebar a:hover, .sidebar a.active { background-color: #00a8cc; color: white; }
+        .logout { margin-top: auto; color: #e74c3c !important; }
+        .logout:hover { background-color: #fceae8 !important; }
+
+        /* Contenu principal */
+        .main-content { flex: 1; padding: 30px; overflow-y: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header h1 { color: #333; }
+        .user-profile { font-weight: bold; color: #00a8cc; }
+
+        /* Grille des cartes */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .card h3 { margin-bottom: 10px; color: #333; }
+        .card p { color: #777; font-size: 14px; line-height: 1.5; }
+      </style>
+</head>
+<body>
+
+    <!-- Barre latérale -->
+    <div class="sidebar">
+        <div class="logo">CO-LAB</div>
+        <a href="dashboard.html" class="active">Tableau de bord</a>
+        <a href="ressources.html">Mes Ressources</a>
+        <a href="forum.html">Forum</a>
+        <a href="#">Messages</a>
+        <a href="index.html" class="logout">Déconnexion</a>
+    </div>
+
+    <!-- Contenu Principal -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Bienvenue sur ton espace !</h1>
+            <div class="user-profile">Étudiant connecté 🟢</div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Mes Cours & Ressources</h3>
+                <p>Accède aux derniers documents partagés.</p>
+                <a href="ressources.html" class="btn-action">Voir tout →</a>
+            </div>
+            <!-- Tu peux ajouter d'autres cartes ici -->
+        </div>
+    </div>
+
+    <!-- BOUTON WHATSAPP (À mettre juste ici avant la fin) -->
+    <a href="https://wa.me/212622547967?text=Bonjour%20j'ai%20besoin%20d'aide%20sur%20CO-LAB" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        <span>Besoin d'aide ?</span>
+    </a>
+
+    <style>
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .whatsapp-float img { width: 25px; margin-right: 10px; }
+    </style>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CO-LAB | Forum d'entraide</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; background-color: #f4f7f6; }
+        .sidebar { width: 250px; background: white; height: 100vh; padding: 20px; border-right: 1px solid #ddd; }
+        .menu-item { padding: 15px; margin-bottom: 5px; border-radius: 8px; cursor: pointer; color: #555; text-decoration: none; display: block; }
+        .active { background: #00a8cc; color: white; }
+        
+        .main-content { flex: 1; padding: 40px; }
+        .question-card { background: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid #00a8cc; }
+        .tag { background: #eee; padding: 4px 10px; border-radius: 20px; font-size: 12px; color: #666; }
+        .btn-repondre { color: #00a8cc; font-weight: bold; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div style="font-weight:bold; font-size:22px; margin-bottom:30px;">CO-LAB</div>
+        <a href="dashboard.html" class="menu-item">Tableau de bord</a>
+        <a href="ressources.html" class="menu-item">Mes Ressources</a>
+        <a href="forum.html" class="menu-item active">Forum</a>
+        <a href="messages.html" class="menu-item">Messages</a>
+        <a href="boutique.html" class="menu-item">Boutique</a>
+    </div>
+
+    <div class="main-content">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h1>💬 Forum d'entraide</h1>
+            <button style="background:#00a8cc; color:white; border:none; padding:10px 20px; border-radius:5px;">Poser une question</button>
+        </div>
+
+        <div class="question-card">
+            <span class="tag">Mathématiques</span>
+            <h3>Quelqu'un peut m'expliquer les matrices inversibles ?</h3>
+            <p>Je bloque sur l'exercice 4 du TD de demain...</p>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <small>Posté par Yassine • Il y a 2 heures</small>
+                <a href="#" class="btn-repondre">3 réponses →</a>
+            </div>
+            <button onclick="recompenser()" style="background: none; border: 1px solid #f1c40f; color: #f39c12; padding: 5px 10px; border-radius: 20px; cursor: pointer; font-size: 12px;">
+    🌟 Remercier (Donner 1 étoile)
+</button>
+
+<script>
+function recompenser() {
+    alert("Merci ! Votre demande d'étoile a été envoyée à l'Admin. Yassine recevra sa récompense après vérification.");
+    // Ici, ça peut envoyer un message auto à ton WhatsApp
+    window.location.href = "https://wa.me/212622547967?text=Je veux donner une étoile à l'étudiant Yassine pour son aide sur le forum.";
+}
+</script>
+        </div>
+
+        <div class="question-card">
+            <span class="tag">Informatique</span>
+            <h3>Problème avec mon code HTML/CSS</h3>
+            <p>Mon logo ne s'affiche pas, à l'aide !</p>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <small>Posté par Inès • Il y a 5 heures</small>
+                <a href="#" class="btn-repondre">12 réponses →</a>
+            </div>
+        </div>
+    <div id="modalQuestion" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+    <div style="background:white; width:400px; margin:100px auto; padding:20px; border-radius:10px;">
+        <h2>Poser une question</h2>
+        <input type="text" placeholder="Titre de votre question" style="width:100%; margin-bottom:10px; padding:10px;">
+        <textarea placeholder="Détaillez votre problème..." style="width:100%; height:100px; margin-bottom:10px; padding:10px;"></textarea>
+        <button onclick="fermerModal()" style="background:#ccc; border:none; padding:10px; cursor:pointer;">Annuler</button>
+        <button onclick="validerQuestion()" style="background:#00a8cc; color:white; border:none; padding:10px; cursor:pointer;">Publier</button>
+    </div>
+</div>
+
+</script> 
+      <script>
+    // 1. Gestion du modal "Poser une question"
+    const btn = document.querySelector('button'); 
+    btn.onclick = function() {
+        document.getElementById('modalQuestion').style.display = "block";
+    }
+
+    function fermerModal() {
+        document.getElementById('modalQuestion').style.display = "none";
+    }
+
+    function validerQuestion() {
+        alert("Bravo ! Votre question a été envoyée (Simulation).");
+        fermerModal();
+    }
+
+    // 2. NOUVELLE FONCTION : Récompenser avec une étoile
+    function recompenser(nomEtudiant) {
+        alert("Merci ! Votre demande d'étoile pour " + nomEtudiant + " a été envoyée à l'Admin.");
+        // Remplace par ton numéro WhatsApp pour recevoir la notification
+        const tonWhatsApp = "212622547967"; 
+        const message = "Je veux donner une étoile à " + nomEtudiant + " pour son aide sur le forum CO-LAB.";
+        window.location.href = "https://wa.me/" + tonWhatsApp + "?text=" + encodeURIComponent(message);
+    }
+</script>
+</script>
+
+</body>
+</html>

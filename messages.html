@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CO-LAB | Messages</title>
+    <style>
+        :root { --cyan: #00a8cc; --light: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; height: 100vh; background: var(--light); }
+        
+        /* Sidebar (identique aux autres pages) */
+        .sidebar { width: 250px; background: white; padding: 20px; border-right: 1px solid #ddd; }
+        .menu-item { padding: 15px; margin-bottom: 5px; border-radius: 8px; color: #555; text-decoration: none; display: block; }
+        .active { background: var(--cyan); color: white; }
+
+        /* Zone de Messagerie */
+        .chat-container { flex: 1; display: flex; }
+        
+        /* Liste des contacts */
+        .contacts { width: 300px; background: white; border-right: 1px solid #ddd; overflow-y: auto; }
+        .contact-card { padding: 20px; border-bottom: 1px solid #eee; cursor: pointer; transition: 0.3s; }
+        .contact-card:hover { background: #f9f9f9; }
+        .contact-card.active-chat { border-left: 5px solid var(--cyan); background: #f0faff; }
+
+        /* Fenêtre de discussion */
+        .chat-window { flex: 1; display: flex; flex-direction: column; background: white; }
+        .chat-header { padding: 20px; border-bottom: 1px solid #eee; font-weight: bold; }
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; background: #f9f9f9; display: flex; flex-direction: column; gap: 10px; }
+        
+        /* Bulles de message */
+        .msg { max-width: 70%; padding: 10px 15px; border-radius: 15px; font-size: 14px; }
+        .received { background: #eee; align-self: flex-start; }
+        .sent { background: var(--cyan); color: white; align-self: flex-end; }
+
+        /* Zone de saisie */
+        .chat-input { padding: 20px; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 25px; outline: none; }
+        button { background: var(--cyan); color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div style="font-weight:bold; font-size:24px; margin-bottom:30px;">CO-LAB</div>
+        <a href="index.html" class="menu-item">Tableau de bord</a>
+        <a href="ressources.html" class="menu-item">Mes Ressources</a>
+        <a href="forum.html" class="menu-item">Forum</a>
+        <a href="messages.html" class="menu-item active">Messages</a>
+        <a href="boutique.html" class="menu-item">Boutique</a>
+    </div>
+
+    <div class="chat-container">
+        <div class="contacts">
+            <div class="contact-card active-chat">
+                <strong>Yassine (Groupe Maths)</strong><br>
+                <small style="color:green;">En ligne</small>
+            </div>
+            <div class="contact-card">
+                <strong>Inès</strong><br>
+                <small style="color:gray;">Vu il y a 10 min</small>
+            </div>
+            <div class="contact-card">
+                <strong>Pr. Ahmed</strong><br>
+                <small style="color:gray;">Hors ligne</small>
+            </div>
+        </div>
+
+        <div class="chat-window">
+            <div class="chat-header">Discussion avec Yassine</div>
+            <div class="chat-messages" id="chatBox">
+                <div class="msg received">Salut ! Tu as fini l'exercice de probabilités ?</div>
+                <div class="msg sent">Presque, il me reste la dernière question.</div>
+                <div class="msg received">Ok, on se capte à la bibliothèque à 14h ?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Écrivez votre message...">
+                <button onclick="envoyerMessage()">Envoyer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function envoyerMessage() {
+            let input = document.getElementById('userInput');
+            let box = document.getElementById('chatBox');
+            
+            if(input.value.trim() !== "") {
+                // Créer la bulle de message
+                let nouveauMsg = document.createElement('div');
+                nouveauMsg.classList.add('msg', 'sent');
+                nouveauMsg.innerText = input.value;
+                
+                // Ajouter à la zone de chat
+                box.appendChild(nouveauMsg);
+                
+                // Vider l'input et scroller vers le bas
+                input.value = "";
+                box.scrollTop = box.scrollHeight;
+            }
+        }
+    </script>
+
+</body>
+</html>

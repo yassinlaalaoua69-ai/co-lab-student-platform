@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO-LAB | Connexion</title>
+    <style>
+        :root {
+            --cyan: #00a8cc;
+            --dark: #1a1a1a;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .logo span { color: var(--cyan); }
+        
+        h2 { margin-bottom: 25px; color: #333; font-weight: 500; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; /* Important pour pas que ça dépasse */
+            font-size: 14px;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--cyan);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover { background-color: #008eb0; }
+
+        .footer-links {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .footer-links a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo">CO-<span>LAB</span></div>
+        <h2>Connexion Étudiant</h2>
+        
+        <!-- Simulation de formulaire -->
+        <form id="loginForm">
+            <input type="email" placeholder="Email institutionnel (@etudiant.ma)" required>
+            <input type="password" placeholder="Mot de passe" required>
+            <button type="submit" class="btn-login">Se connecter</button>
+        </form>
+
+        <div class="footer-links">
+            Pas encore inscrit ? <a href="register.html">Créer un compte</a>
+        </div>
+    </div>
+
+    <script>
+        // Ce petit script simule la connexion
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêche le rechargement de la page
+            
+            // On simule une petite attente puis on redirige vers le dashboard
+            alert("Connexion réussie ! Bienvenue sur CO-LAB.");
+            window.location.href = "dashboard.html"; 
+        });
+    </script>
+
+</body>
+</html>

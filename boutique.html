@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CO-LAB | Boutique Étudiante</title>
+    <style>
+        :root { --cyan: #00a8cc; --light: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; background: var(--light); }
+        
+        /* Sidebar (Toujours la même pour la cohérence) */
+        .sidebar { width: 250px; background: white; height: 100vh; padding: 20px; border-right: 1px solid #ddd; position: fixed; }
+        .menu-item { padding: 15px; margin-bottom: 5px; border-radius: 8px; color: #555; text-decoration: none; display: block; }
+        .active { background: var(--cyan); color: white; }
+
+        /* Zone Boutique */
+        .main-content { flex: 1; margin-left: 290px; padding: 40px; }
+        .header-boutique { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        
+        /* Grille de produits */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+        
+        /* Carte Produit */
+        .product-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: 0.3s; position: relative; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { width: 100%; height: 180px; background: #eee; object-fit: cover; }
+        .product-info { padding: 15px; }
+        .price { color: var(--cyan); font-weight: bold; font-size: 18px; margin: 10px 0; }
+        .badge { background: #ff4757; color: white; padding: 3px 8px; border-radius: 5px; font-size: 12px; position: absolute; top: 10px; right: 10px; }
+        
+        .btn-buy { width: 100%; background: var(--cyan); color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .sold-out {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    background: rgba(255, 71, 87, 0.9);
+    color: white;
+    padding: 10px 30px;
+    font-weight: bold;
+    font-size: 20px;
+    border: 3px solid white;
+    z-index: 5;
+    pointer-events: none; /* pour que le bouton dessous ne soit plus cliquable facilement */
+}
+
+.product-card.is-sold {
+    opacity: 0.6; /* rend l'image un peu transparente */
+    filter: grayscale(80%); /* met l'image un peu en gris */
+}
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div style="font-weight:bold; font-size:24px; margin-bottom:30px;">CO-LAB</div>
+        <a href="index.html" class="menu-item">Tableau de bord</a>
+        <a href="ressources.html" class="menu-item">Mes Ressources</a>
+        <a href="forum.html" class="menu-item">Forum</a>
+        <a href="boutique.html" class="menu-item active">Boutique / Occasion</a>
+        <a href="messages.html" class="menu-item">Messages</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header-boutique">
+            <h1>🛒 Le Coin des Bonnes Affaires</h1>
+            <button style="background: #2ecc71; color: white; border: none; padding: 10px 20px; border-radius: 5px;">Vendre un objet</button>
+        </div>
+
+        <div class="products-grid">
+            <!-- Produit 1 -->
+             <!-- Exemple d'un article VENDU -->
+<div class="product-card is-sold"> <!-- On a ajouté la classe 'is-sold' ici -->
+    
+    <div class="sold-out">VENDU</div> <!-- On a ajouté cette nouvelle ligne -->
+    
+    <img src="https://images.unsplash.com/photo-1544654803-b69140b285a1?w=400" class="product-img">
+    
+    <div class="product-info">
+        <strong>PC Portable HP i5</strong>
+        <p style="font-size: 12px; color: #777;">Vendu via CO-LAB</p>
+        <div class="price">1500 DH</div>
+        
+        <!-- On change le bouton pour qu'il ne soit plus cliquable -->
+        <button class="btn-buy" style="background: #ccc; cursor: not-allowed;" disabled>Indisponible</button>
+    </div>
+</div><!-- Nouvelle annonce ajoutée par l'Admin -->
+<div class="product-card">
+    <!-- Remplace 'image-objet.jpg' par le nom de la photo que tu as enregistrée -->
+    <img src="pc-yassine.jpg" class="product-img" alt="Produit">
+    
+    <div class="product-info">
+        <!-- Remplace le titre, la description et le prix -->
+        <strong>PC Portable Lenovo Thinkpad</strong> 
+        <p style="font-size: 12px; color: #777;">État comme neuf, batterie 4h, idéal programmation.</p>
+        <div class="price">2200 DH</div>
+        
+        <!-- Ce bouton ouvrira ton WhatsApp pour que l'acheteur te contacte -->
+        <button class="btn-buy" onclick="window.location.href='https://wa.me/212600000000?text=Bonjour, je veux acheter le PC Lenovo'">
+            Contacter le vendeur
+        </button>
+    </div>
+</div>
+            <div class="product-card">
+                <span class="badge">-50%</span>
+                <img src="https://images.unsplash.com/photo-1544654803-b69140b285a1?w=400" class="product-img" alt="PC Portable">
+                <div class="product-info">
+                    <strong>PC Portable HP i5</strong>
+                    <p style="font-size: 12px; color: #777;">Très bon état, idéal pour les études.</p>
+                    <div class="price">1500 DH</div>
+                    <button class="btn-buy" onclick="contacter()">Contacter le vendeur</button>
+                </div>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400" class="product-img" alt="Livre">
+                <div class="product-info">
+                    <strong>Livre Marketing S3</strong>
+                    <p style="font-size: 12px; color: #777;">Quasi neuf, peu utilisé.</p>
+                    <div class="price">40 DH</div>
+                    <button class="btn-buy" onclick="contacter()">Contacter le vendeur</button>
+                </div>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="product-card">
+                <span class="badge">Offert</span>
+                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400" class="product-img" alt="Calculatrice">
+                <div class="product-info">
+                    <strong>Calculatrice Casio</strong>
+                    <p style="font-size: 12px; color: #777;">Donne contre un sourire !</p>
+                    <div class="price">0 DH</div>
+                    <button class="btn-buy" onclick="contacter()">Récupérer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function contacter() {
+            // Ici, tu peux mettre ton numéro WhatsApp pour que l'acheteur t'écrive direct
+            window.location.href = "https://wa.me/212622547967?text=Bonjour, je suis intéressé par votre article sur CO-LAB";
+        }
+    </script>
+<div id="modalVendre" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+    <div style="background:white; width:400px; margin:50px auto; padding:20px; border-radius:10px;">
+        <h2>Vendre un objet (Frais : 20 DH)</h2>
+        <p style="font-size: 13px; color: #666;">Remplissez les infos, vous serez redirigé vers l'admin pour le paiement et la publication.</p>
+        
+        <input type="text" id="nomObjet" placeholder="Nom de l'objet (ex: PC HP)" style="width:100%; margin-bottom:10px; padding:10px; border:1px solid #ddd;">
+        <input type="number" id="prixObjet" placeholder="Prix de vente (en DH)" style="width:100%; margin-bottom:10px; padding:10px; border:1px solid #ddd;">
+        <textarea id="descObjet" placeholder="Description et état de l'objet..." style="width:100%; height:80px; margin-bottom:10px; padding:10px; border:1px solid #ddd;"></textarea>
+        
+        <div style="text-align:right;">
+            <button onclick="fermerVendre()" style="background:#ccc; border:none; padding:10px; border-radius:5px; cursor:pointer;">Annuler</button>
+            <button onclick="envoyerAnnonce()" style="background:#2ecc71; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer;">Envoyer à l'admin</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Faire marcher le bouton vert "Vendre un document"
+    const btnVendre = document.querySelector('.header-boutique button');
+    btnVendre.onclick = function() {
+        document.getElementById('modalVendre').style.display = "block";
+    }
+
+    function fermerVendre() {
+        document.getElementById('modalVendre').style.display = "none";
+    }
+
+    function envoyerAnnonce() {
+        const nom = document.getElementById('nomObjet').value;
+        const prix = document.getElementById('prixObjet').value;
+        const desc = document.getElementById('descObjet').value;
+        
+    
+        const tonNumero = "212622547967"; 
+        
+        const message = `Bonjour Admin CO-LAB, je veux vendre : %0A- Objet : ${nom} %0A- Prix : ${prix} DH %0A- Description : ${desc} %0A%0A Je règle les 20 DH de frais maintenant.`;
+        
+        window.location.href = `https://wa.me/${consttonNumero}?text=${message}`;
+    }
+</script>
+
+</body>
+</html>

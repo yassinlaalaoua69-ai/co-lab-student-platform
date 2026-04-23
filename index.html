@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO-LAB | Espace Étudiant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Couleurs du logo */
+        :root {
+            --cyan-color: #00a8cc; /* Couleur des manches du logo */
+            --dark-color: #1a1a1a;
+            --light-bg: #f9f9f9;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-color);
+            background-color: white;
+        }
+
+        /* Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--cyan-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cyan-color);
+        }
+
+        /* Section Hero (Accueil) */
+        .hero {
+            text-align: center;
+            padding: 100px 10%;
+            background-color: var(--light-bg);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-top: 2px solid var(--dark-color);
+            border-bottom: 2px solid var(--dark-color);
+            display: inline-block;
+            padding: 10px 20px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--cyan-color);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            background-color: #008eb0;
+        }
+
+        /* Section Services / Fonctionnalités */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 50px 10%;
+            text-align: center;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--cyan-color);
+        }
+
+        .icon {
+            font-size: 40px;
+            color: var(--cyan-color);
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+         <a href="index.html">
+        <img src="logo.png" alt="Logo CO-LAB" style="height: 80px;">
+    </a>
+        <nav>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Ressources</a></li>
+                <li><a href="#">Forum</a></li>
+                <li><a href="login.html">Connexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Bienvenue sur CO-LAB</h1>
+        <p>Collaborer & Exceller</p> <br>
+        <a href="#" class="cta-button">Rejoindre la communauté</a>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="icon">🤝</div>
+            <h3>Entraide</h3>
+            <p>Connectez-vous avec d'autres étudiants pour travailler en groupe.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📚</div>
+            <h3>Partage</h3>
+            <p>Échangez vos fiches de révision et vos documents de cours.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🚀</div>
+            <h3>Réussite</h3>
+            <p>Accédez aux meilleurs outils pour booster vos résultats.</p>
+        <div class="sidebar">
+          <div class="logo">CO-LAB</div>
+          <a href="boutique.html" class="menu-item">Boutique</a>
+    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 5px solid #f1c40f;">
+       <h3>🏆 Champions de l'Entraide</h3>
+    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+        <div style="background: #eee; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">👤</div>
+        <div style="flex: 1;">
+            <strong>Yassine L.</strong><br>
+            <span style="color: #f1c40f;">⭐ ⭐ ⭐ ⭐ ⭐ (12 étoiles)</span>
+        </div>
+        <div style="color: #27ae60; font-weight: bold;">+24 DH</div>
+    </div>
+    <hr style="border: 0.5px solid #eee;">
+    <p style="font-size: 12px; color: #777;">Chaque étoile vous rapporte 2 DH. Aidez vos amis pour gagner !</p>
+</div>
+    </section>
+    <section style="padding: 40px; background: #fff; margin-top: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>💬 Ce que pensent les étudiants</h2>
+        <button onclick="ouvrirAvis()" style="background: #00a8cc; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer;">Laisser un avis</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <!-- Avis 1 -->
+        <div style="background: #f9f9f9; padding: 15px; border-radius: 10px; border-left: 4px solid #00a8cc;">
+            <p style="font-style: italic;">"Grâce à CO-LAB, j'ai trouvé mon livre de Marketing à moitié prix ! Super initiative."</p>
+            <strong>⭐ ⭐ ⭐ ⭐ ⭐ - Sarah M.</strong>
+        </div>
+
+        <!-- Avis 2 -->
+        <div style="background: #f9f9f9; padding: 15px; border-radius: 10px; border-left: 4px solid #00a8cc;">
+            <p style="font-style: italic;">"Les fiches de révision partagées sur le forum m'ont sauvé pour mon examen de maths."</p>
+            <strong>⭐ ⭐ ⭐ ⭐ ⭐ - Amine K.</strong>
+        </div>
+    </div>
+</section
+     <footer> &copy; 2023 CO-LAB - L'espace collaboratif des étudiants</footer>
+     <footer> &copy; 2026 CO-LAB - L'espace collaboratif des étudiants </footer>
+<div id="modalAvis" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+    <div style="background:white; width:350px; margin:100px auto; padding:20px; border-radius:10px;">
+        <h3>Votre avis nous intéresse !</h3>
+        <input type="text" id="nomAvis" placeholder="Votre nom" style="width:100%; margin-bottom:10px; padding:10px; border:1px solid #ddd;">
+        <select id="noteAvis" style="width:100%; margin-bottom:10px; padding:10px; border:1px solid #ddd;">
+            <option value="5">⭐ ⭐ ⭐ ⭐ ⭐ (Excellent)</option>
+            <option value="4">⭐ ⭐ ⭐ ⭐ (Très bien)</option>
+            <option value="3">⭐ ⭐ ⭐ (Bien)</option>
+        </select>
+        <textarea id="texteAvis" placeholder="Votre commentaire..." style="width:100%; height:80px; margin-bottom:10px; padding:10px; border:1px solid #ddd;"></textarea>
+        
+        <div style="text-align:right;">
+            <button onclick="fermerAvis()" style="background:#ccc; border:none; padding:10px; border-radius:5px; cursor:pointer;">Annuler</button>
+            <button onclick="envoyerAvis()" style="background:#00a8cc; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer;">Envoyer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function ouvrirAvis() { document.getElementById('modalAvis').style.display = "block"; }
+function fermerAvis() { document.getElementById('modalAvis').style.display = "none"; }
+
+function envoyerAvis() {
+    const nom = document.getElementById('nomAvis').value;
+    const note = document.getElementById('noteAvis').value;
+    const texte = document.getElementById('texteAvis').value;
+    const tonNumero = "212622547967"; // Ton WhatsApp
+    
+    const message = `Avis CO-LAB de ${nom} :%0ANote : ${note}/5 %0ACommentaire : ${texte}`;
+    window.location.href = `https://wa.me/${tonNumero}?text=${message}`;
+}
+</script>
+</body>
+</html>

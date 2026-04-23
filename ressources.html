@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CO-LAB | Mes Ressources</title>
+    <style>
+        /* Style inspiré de ton dashboard */
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; background-color: #f4f7f6; }
+        
+        /* Sidebar (comme la tienne) */
+        .sidebar { width: 250px; background: white; height: 100vh; padding: 20px; border-right: 1px solid #ddd; }
+        .logo { font-weight: bold; font-size: 24px; margin-bottom: 40px; text-align: center; }
+        .menu-item { padding: 15px; margin-bottom: 5px; border-radius: 8px; cursor: pointer; color: #555; text-decoration: none; display: block; }
+        .menu-item:hover { background: #f0f0f0; }
+        .active { background: #00a8cc; color: white; }
+
+        /* Contenu principal */
+        .main-content { flex: 1; padding: 40px; }
+        .header-r { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        
+        /* Liste des ressources */
+        .resource-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; align-items: center; margin-bottom: 15px; }
+        .file-icon { font-size: 30px; margin-right: 20px; }
+        .file-info { flex: 1; }
+        .btn-download { background: #00a8cc; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <!-- Barre latérale -->
+    <div class="sidebar">
+        <div class="logo">CO-LAB</div>
+        <a href="index.html" class="menu-item">Tableau de bord</a>
+        <a href="ressources.html" class="menu-item active">Mes Ressources</a>
+        <a href="#" class="menu-item">Forum</a>
+        <a href="messages.htm" class="menu-item">Messages</a>
+        <a href="boutique.html" class="menu-item">Boutique</a>
+    </div>
+
+    <!-- Contenu -->
+    <div class="main-content">
+        <div class="header-r">
+            <h1>📚 Mes Ressources & Cours</h1>
+            <button style="background: #2ecc71; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">+ Ajouter un document</button>
+        </div>
+
+        <!-- Liste de documents -->
+        <div class="resource-card">
+            <div class="file-icon">📄</div>
+            <div class="file-info">
+                <strong>Mathématiques - Algèbre Linéaire</strong><br>
+                <small>Ajouté par Sarah • PDF • 1.2 Mo</small>
+            </div>
+            <a href="#" class="btn-download">Télécharger</a>
+        </div>
+
+        <div class="resource-card">
+            <div class="file-icon">📝</div>
+            <div class="file-info">
+                <strong>Marketing - Résumé Chapitre 2</strong><br>
+                <small>Ajouté par Ahmed • Word • 500 Ko</small>
+            </div>
+            <a href="cours-maths.pdf" class="btn-download">Télécharger</a>
+        </div>
+
+        <div class="resource-card">
+            <div class="file-icon">📊</div>
+            <div class="file-info">
+                <strong>Économie - Graphiques clés</strong><br>
+                <small>Ajouté par Marc • PDF • 2.5 Mo</small>
+            </div>
+            <a href="economie.pdf" class="btn-download">Télécharger</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO-LAB | Inscription</title>
+    <style>
+        :root {
+            --cyan: #00a8cc;
+            --dark: #1a1a1a;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .register-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .logo span { color: var(--cyan); }
+        
+        h2 { margin-bottom: 20px; color: #333; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--cyan);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-register:hover { background-color: #008eb0; }
+
+        .footer-links {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        .footer-links a {
+            color: var(--cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <div class="logo">CO-<span>LAB</span></div>
+        <h2>Créer un compte</h2>
+        
+        <form id="registerForm">
+            <input type="text" placeholder="Nom complet" required>
+            <input type="email" placeholder="Email institutionnel" required>
+            <input type="password" placeholder="Mot de passe" required>
+            <input type="password" placeholder="Confirmer le mot de passe" required>
+            
+            <button type="submit" class="btn-register">S'inscrire</button>
+        </form>
+
+        <div class="footer-links">
+            Déjà inscrit ? <a href="login.html">Se connecter</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Compte créé avec succès ! Connectez-vous maintenant.");
+            // Une fois inscrit, on l'envoie vers la page de connexion
+            window.location.href = "login.html"; 
+        });
+    </script>
+
+</body>
+</html>
